@@ -1,27 +1,27 @@
 name: Roma qualification
 
 on:
-  pull_request:
-    branches: [main]
-    types: [ready_for_review, synchronize]
+  push:
+    branches: [ci/roma-qualification]
+    paths: [.github/roma-qualification/activate]
 
 permissions:
   contents: read
 
 concurrency:
-  group: roma-qualification-${{ github.event.pull_request.number }}
+  group: roma-qualification-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
   roma:
     name: Roma alpha.4 on Boston
-    if: ${{ github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'ci/roma-qualification' && !github.event.pull_request.draft }}
+    if: ${{ github.ref == 'refs/heads/ci/roma-qualification' && !github.event.deleted }}
     runs-on: boston-linux-x64-roma-ci
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: ${{ github.event.pull_request.head.sha }}
+          ref: ${{ github.sha }}
           persist-credentials: false
       - name: Mint Roma release-read token
         id: roma_read
@@ -93,13 +93,13 @@ jobs:
   bazel:
     name: Bazel baseline and comparison on Boston
     needs: roma
-    if: ${{ always() && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'ci/roma-qualification' && !github.event.pull_request.draft }}
+    if: ${{ always() && github.ref == 'refs/heads/ci/roma-qualification' && !github.event.deleted }}
     runs-on: boston-linux-x64-tbzl
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: ${{ github.event.pull_request.head.sha }}
+          ref: ${{ github.sha }}
           persist-credentials: false
       - uses: bazel-contrib/setup-bazel@0.10.0
         with:
