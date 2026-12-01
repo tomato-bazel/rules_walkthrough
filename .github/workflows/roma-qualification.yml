@@ -94,7 +94,7 @@ jobs:
     name: Bazel baseline and comparison on Boston
     needs: roma
     if: ${{ !cancelled() && github.ref == 'refs/heads/ci/roma-qualification' && !github.event.deleted }}
-    runs-on: boston-linux-x64-tbzl
+    runs-on: boston-linux-x64-roma-ci
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
