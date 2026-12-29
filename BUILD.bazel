@@ -6,3 +6,5 @@ exports_files([
     "LICENSE",
     "MODULE.bazel",
 ])
+
+exports_files(["README.md"])

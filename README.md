@@ -1,3 +1,4 @@
+<!-- Generated from //docs:README.md.tmpl. Edit that file, then: bazel run //docs:module_readme.write -->
 # rules_walkthrough
 
 Bazel rules that turn a declarative slide deck — a
@@ -13,9 +14,7 @@ canvases, point clouds, …) rendered top to bottom.
 
 ## Setup
 
-`rules_walkthrough` is published to the [tomato-bazel](https://github.com/tomato-bazel)
-registry. Add it ahead of the BCR in your `.bazelrc` — `--registry`
-accumulates and the first match wins, so list the BCR explicitly and second:
+Add the registry to `.bazelrc`. Bazel asks registries in order, so keep it first:
 
 ```
 common --registry=https://registry.tbzl.dev/
