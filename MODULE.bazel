@@ -27,5 +27,5 @@ bazel_dep(name = "rules_shell", version = "0.4.1")
 # box; the numpy/pyarrow paths raise a clear error if their dep is
 # missing.
 
-# Dev-only: API docs (//docs) and the docs-freshness / example build tests.
-bazel_dep(name = "stardoc", version = "0.7.2", dev_dependency = True)
+# Dev-only: generates README.md and docs/.
+bazel_dep(name = "rules_readme", version = "0.0.5", dev_dependency = True)
